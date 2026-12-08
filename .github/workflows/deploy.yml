@@ -1,40 +1,51 @@
-name: deploy
+name: Deploy blog
 
-on:
+'on':
   push:
-  workflow_dispatch:
-  schedule:
-    # Runs everyday at 8:00 AM
-    - cron: "0 0 * * *"
+    branches: [master]
+    paths:
+      - '.github/workflows/deploy.yml'
+      - 'config.toml'
+      - 'assets/**'
+      - 'content/**'
+      - 'data/**'
+      - 'i18n/**'
+      - 'layouts/**'
+      - 'static/**'
+      - '.gitmodules'
+      - 'themes/hugo-theme-kami'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-production
+  cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v6
         with:
+          persist-credentials: false
           submodules: true
-          fetch-depth: 0
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: "0.165.0"
           extended: true
 
-      - name: Build Web
-        run: hugo
+      - name: Build blog
+        run: hugo --environment production
 
-      - name: Recreate CNAME
-        run: echo 'www.orechou.com' > public/CNAME  # 使用你的自定义域名
-
-      - name: Deploy Web
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Publish to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
           personal_token: ${{ secrets.PERSONAL_TOKEN }}
-          EXTERNAL_REPOSITORY: OreChou/orechou.github.io
-          PUBLISH_BRANCH: master
-          PUBLISH_DIR: ./public
-          # commit_message: publish blog content
-          commit_message: ${{ github.event.head_commit.message }}
+          external_repository: OreChou/orechou.github.io
+          publish_branch: master
+          publish_dir: ./public
+          cname: www.orechou.com

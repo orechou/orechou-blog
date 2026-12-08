@@ -1,6 +1,7 @@
 [
   {
     "title": "the-lord-of-the-rings-aragorn",
+    "displayTitle": "阿拉贡",
     "date": "2026-04-28",
     "image": "https://orechou.oss-cn-shenzhen.aliyuncs.com/paintings/lord_of_rings_aragorn.png",
     "model": "GPT Image 2",
@@ -10,6 +11,7 @@
   },
   {
     "title": "the-lord-of-the-rings-legolas",
+    "displayTitle": "莱戈拉斯",
     "date": "2026-04-28",
     "image": "https://orechou.oss-cn-shenzhen.aliyuncs.com/paintings/lord_of_rings_legelas.png",
     "model": "GPT Image 2",
@@ -19,6 +21,7 @@
   },
   {
     "title": "the-lord-of-the-rings-gandalf",
+    "displayTitle": "甘道夫",
     "date": "2026-04-28",
     "image": "https://orechou.oss-cn-shenzhen.aliyuncs.com/paintings/lord_of_rings_gandalf.png",
     "model": "GPT Image 2",

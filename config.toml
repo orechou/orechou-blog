@@ -1,49 +1,40 @@
 baseURL = "https://www.orechou.com/"
-languageCode = "en-us"
-defaultContentLanguage = "en"
+locale = "zh-CN"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
 title = "奥力手记"
-theme = "hugo-theme-cactus-plus"
-googleAnalytics = ""
-disqusShortname = ""
-ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$"]
-preserveTaxonomyNames = true
-footnotereturnlinkcontents = "↩"
+theme = "hugo-theme-kami"
 
 # Main menu
 [[menu.main]]
-name = "Home"
-url = "/"
+name = "首页"
+pageRef = "/"
 weight = 1
 
 [[menu.main]]
-name = "Posts"
-url = "/posts"
+name = "文章"
+pageRef = "/posts"
 weight = 2
 
 [[menu.main]]
-name = "Weekly"
-url = "/weekly"
-weight =3
+name = "周刊"
+pageRef = "/weekly"
+weight = 3
 
 [[menu.main]]
-name = "Diary"
-url = "/diary"
-weight =4
+name = "日记"
+pageRef = "/diary"
+weight = 4
 
 [[menu.main]]
-name = "Library"
-url = "/neodb"
+name = "书影音"
+pageRef = "/neodb"
 weight = 5
 
 [[menu.main]]
-name = "Paintings"
-url = "/paintings"
+name = "画廊"
+pageRef = "/paintings"
 weight = 6
-
-[[menu.main]]
-name = "About"
-url = "/about"
-weight = 7
 
 # Markdown configuration
 [markup]
@@ -56,10 +47,14 @@ weight = 7
     codeFences = true
     guessSyntax = false
     lineNos = true
-    style = "dracula"
+    noClasses = false
+
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
 
 # Pagination
-paginate = 5
+[pagination]
+  pagerSize = 10
 
 # Custom output formats
 [outputFormats.searchindex]
@@ -72,61 +67,36 @@ paginate = 5
 
 # Parameters
 [params]
-  colortheme = "white"  # Options: dark, white
-  rss = true
-  mainSection = "posts"
-
-  # Homepage settings
-  description = "所有的文字，致来客，也致十年后的自己."
+  mainSections = ["posts"]
+  author = "OreChou"
+  profileURL = "https://orechou.com/"
+  description = "所有的文字，致来客，也致十年后的自己。"
   postsOnHomePage = 5
-  footer = "&copy; [OreChou](https://orechou.com) 2017-{Year} | [Github](https://github.com/orechou)"
-  highlightjsLang = ["latex"]
-  highlightjsTheme = "github"
-  highlightjsVersion = "11.7.0"
+  favicon = "favicon.ico"
+  defaultOgImage = "images/og-default.png"
 
   # Post settings
   showReadTime = true
   dateFormat = "2006-01-02"
 
-  # Comments system (optional)
-  [params.comments]
-    enabled = false  # Disabled by default
-
-  # Search configuration (client-side fuzzy search)
   [params.search]
     enabled = true
 
-  # Books configuration
-  [params.books]
-    booksPerPage = 20  # Number of books per page
-    showRating = true
-    showReadingTime = true
-
-  # Music configuration
   [params.music]
     enabled = true
 
-  # NeoDB configuration
-  # 1. Deploy the Cloudflare Worker from neodb-worker.js
-  # 2. Set NEODB_TOKEN env var in your Worker settings
-  # 3. Set apiUrl to your Worker URL below
   [params.neodb]
     enabled = true
-      apiUrl = "https://neodb-proxy.orechou.workers.dev"
+    apiUrl = "https://neodb-proxy.orechou.workers.dev"
 
-  # Social links (optional)
   [[params.social]]
     name = "github"
     link = "https://github.com/orechou"
 
   [[params.social]]
-    name = "twitter"
+    name = "x"
     link = "https://x.com/OreoChou"
 
   [[params.social]]
     name = "email"
     link = "orechou.studio@gmail.com"
-
-  [[params.social]]
-    name = "rss"
-    link = "/index.xml"

@@ -1,3 +1,4 @@
-[submodule "themes/hugo-theme-cactus-plus"]
-	path = themes/hugo-theme-cactus-plus
-	url = https://github.com/OreChou/hugo-theme-cactus-plus
+[submodule "themes/hugo-theme-kami"]
+	path = themes/hugo-theme-kami
+	url = https://github.com/orechou/hugo-theme-kami.git
+	branch = main

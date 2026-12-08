@@ -1,5 +1,5 @@
-public/
-
-.claude/
-
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/.claude/
 .DS_Store
