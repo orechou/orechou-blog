@@ -1,4 +1,4 @@
-baseURL = "https://www.orechou.com/"
+baseURL = "https://blog.orechou.com/"
 locale = "zh-CN"
 defaultContentLanguage = "zh"
 hasCJKLanguage = true

@@ -48,4 +48,4 @@ jobs:
           external_repository: OreChou/orechou.github.io
           publish_branch: master
           publish_dir: ./public
-          cname: www.orechou.com
+          cname: blog.orechou.com
