@@ -72,7 +72,7 @@ weight = 6
   profileURL = "https://orechou.com/"
   description = "所有的文字，致来客，也致十年后的自己。"
   postsOnHomePage = 5
-  favicon = "favicon.ico"
+  favicon = "favicon.svg"
   defaultOgImage = "images/og-default.png"
 
   # Post settings
