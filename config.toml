@@ -36,6 +36,11 @@ name = "画廊"
 pageRef = "/paintings"
 weight = 6
 
+[[menu.main]]
+name = "手边"
+pageRef = "/tools/"
+weight = 7
+
 # Markdown configuration
 [markup]
   [markup.tableOfContents]

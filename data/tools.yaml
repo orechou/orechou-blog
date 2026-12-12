@@ -1,0 +1,94 @@
+# 示例数据，名称、日期和金额可以按实际情况替换。每条至少填写 name。
+currency: CNY # 设备和订阅的默认币种
+
+# 使用其他币种时，在对应条目的 name 同级添加 currency: USD 等货币代码。
+# 设备的 purchase.price 和 sale.price 都按该条目的币种填写。
+devices:
+  - name: MacBook Pro 16
+    category: 电脑
+    note: 配置是 M2 Max，64GB 内存，1TB 硬盘版本。M2 芯片是 MacBook Pro 新模具之后的第二代，当时就直接购入了。这里藏着我的一个消费观我现在对所有新产品的购入逻辑是，不要买新产品的第一代，第一代产品可以会有些缺陷，而后续的迭代的产品会去解决这些缺陷。现在该设备成为了我的工作主力机，我的任何工作都在其上完成。在当前 AI 时代下，存储比金子还贵，也暗自庆幸当时把内存和硬盘选得比较大，让我现在暂时可以不用担心升级设备的问题。
+    purchase:
+      date: '2023-02-04'
+      price: 28999
+
+  - name: iPhone 16 ProMax
+    category: 手机
+    note: 主力机。Apple 的手机，没有什么好点评的，优点稳定耐用，缺点续航充电。不过该代产品引入了一个极其鸡肋的侧边拍照按键，聊胜于无。不过因为是多年的 Apple 用户了，把手机最大充电设置到 90% 可以极大的缓解电池的衰减速度。
+    purchase:
+      date: '2025-04-28'
+      price: 8049
+
+  - name: iWatch Ultra 2
+    category: 手表
+    note: 我的第三块 iWatch，往后应该很长一段时间不会更新了，因为感觉会使用很久。我的第一块是 iWatch 2，然后依旧换新成了 iWatch 7。这第二块表没有扛住乱造，在洗澡之后进了水汽，就完蛋了，然后就是这第三块了。之前以为 Ultra 戴着会有些重，其实带久了也就习惯了。充满电续航可以坚持两天，续航也还算不错了。不过我是普通玩家，除了用来检测睡眠，基本也无其他大用了。不过现在它是我的第二把车钥匙，有的时候忘记带手机，可以用它来解锁车辆，也算是有一些额外的用处了。
+    purchase:
+      date: '2024-10-01'
+      price: 5599
+
+  - name: AirPods Pro
+    category: 耳机
+    note: AirPods Pro 一代。该设备已经是战损版本了，现在依旧仍在使用。2023 年我在 Apple Genies 免费换过一次，当时是有问题做过一次统一召回。不过能用到现在，已经极大地超出我的预期了，目前仍旧是我每天都会使用的设备。充电盒充满之后基本可以覆盖一天的使用，降噪的效果目前也仍旧能够接收，毕竟现在也没体验过更优秀的降噪效果。
+    purchase:
+      date: '2019-11-28'
+      price: 1999
+
+  - name: iPhone 7
+    category: 手机
+    note: 非备用机，只是还能充电开机，就上面插了张国外手机卡，用来接收 AI 等订阅服务的短信。设备的电池基本已坏掉了，如果不充电，电池很容易就掉光了。
+    purchase:
+      date: '2016-09-16'
+      price: 5388
+
+  - name: Lumix S5 Mark 2
+    category: 单反相机
+    note: 入手的第一款单反，购入的套机，搭配了 50MM 定焦镜头和 20-60MM 变焦镜头。购入当初是有点激情下单了，当时在 B 站上看一个使用 Lumix 相机的骑行博主决定的下单。优点是直出色彩极好，固件更新快，Lut烧录简单；缺点是设备大、比较重，追焦拉胯。现在使用的比较少，因为确实有点大，便捷性很不如手机方便。
+    purchase:
+      date: '2024-04-27'
+      price: 14598
+
+    # sale:
+    #   date: '2026-05-20'
+    #   price: 450
+
+software:
+  - name: Alma
+    category: Agent
+    note: 最开始的 Alma 是一个 Agent 客户端，做了很多自己的 harness。然后现在又把 Herdr 集成进去了，所以现在也可以让它管理其它 Agent 的协作。所以现在只要不是需要我细致入微的工作，我基本都是在 Alma 的 Herdr 中去创建卡片让 Agent 自己去跑了。
+    url: https://alma.now/
+
+  - name: Magpie
+    category: API Proxy
+    note: 可以把所有的 Token 订阅套餐反代出来给所有的 Agent 使用。我是从 cc-swtich 切换过来的，Magpie 的颜值和功能比 cc-swtich 好多了。例如可以制作 Route 策略，自动让不同的模型用在不同的事情上。
+    url: https://usemagpie.ai/
+
+  - name: Visual Studio Code
+    category: Editor
+    note: 不用过多介绍。目前如果看项目用的 IDE。
+    url: https://code.visualstudio.com/
+
+  - name: Zed
+    category: Editor
+    note: 比 vscode 还要简单的编辑器。
+    url: https://zed.dev/
+
+
+subscriptions:
+  - name: iCloud+
+    note: 同步照片和备份设备。
+    price: 6
+    period: month # 支持 month、year、once
+    autoRenew: true
+
+  - name: ChatGPT
+    note: 御三家之一
+    currency: USD
+    price: 20
+    period: month # 支持 month、year、once
+    autoRenew: true
+
+  - name: 域名续费
+    note: 保留博客的自定义域名。
+    price: 80
+    period: year
+    renewal: '2027-06-01'
+    autoRenew: false
