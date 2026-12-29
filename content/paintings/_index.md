@@ -1,4 +1,0 @@
----
-title: "Paintings"
-layout: "list"
----

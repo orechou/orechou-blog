@@ -1,6 +1,6 @@
 # 奥力手记
 
-博客使用 Kami 主题，需要 Hugo 0.165.0 或更新版本。文章、日记和周刊在 `content/`，画廊和页脚音乐分别读取 `data/paintings.json` 和 `data/music.json`。
+博客使用 Kami 主题，需要 Hugo 0.165.0 或更新版本。文章、日记和周刊在 `content/`，页脚音乐读取 `data/music.json`。
 
 ## 本地预览
 
